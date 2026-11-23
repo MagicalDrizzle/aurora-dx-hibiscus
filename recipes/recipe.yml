@@ -49,6 +49,17 @@ modules:
 
   - type: dnf
     repos:
+      enable:
+        - tor
+      disable:
+        - updates
+        - updates-archive
+    install:
+      packages:
+        - tor
+
+  - type: dnf
+    repos:
       files:
         - https://www.scootersoftware.com/scootersoftware.repo
     install:
@@ -110,6 +121,7 @@ modules:
     remove:
       packages:
         - Sunshine
+        - toolbox
     install:
       packages:
         - micro
