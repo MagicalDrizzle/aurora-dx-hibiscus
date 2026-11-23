@@ -48,12 +48,11 @@ modules:
         # - nerdfontssymbolsonly-nerd-fonts # included in aurora
 
   - type: dnf
-    # repos:
-    #   enable:
-    #     - tor
-    #   disable:
-    #     - updates
-    #     - updates-archive
+    repos:
+      # enable:
+      #   - tor
+      disable:
+        - tor
     install:
       packages:
         - tor
