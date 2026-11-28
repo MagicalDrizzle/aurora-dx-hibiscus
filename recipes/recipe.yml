@@ -97,6 +97,8 @@ modules:
 
   - type: dnf
     repos:
+      enable:
+        - cloudflare-warp-stable-44
       files:
         - https://pkg.cloudflareclient.com/cloudflare-warp-ascii.repo
     install:
