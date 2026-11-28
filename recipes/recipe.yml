@@ -124,6 +124,8 @@ modules:
         - terra-extras
         - terra-mesa
       disable:
+        - cloudflare-warp-stable-44
+        - cloudflare-warp-stable
         - virtio-win-stable
         - home_mkittler
         - scootersoftware
