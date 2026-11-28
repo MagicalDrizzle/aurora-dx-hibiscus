@@ -97,6 +97,14 @@ modules:
 
   - type: dnf
     repos:
+      files:
+        - https://pkg.cloudflareclient.com/cloudflare-warp-ascii.repo
+    install:
+      packages:
+        - cloudflare-warp
+
+  - type: dnf
+    repos:
       enable:
         - terra
     install:
