@@ -49,10 +49,10 @@ modules:
 
   - type: dnf
     repos:
-      # enable:
-      #   - tor
-      disable:
+      enable:
         - tor
+      # disable:
+      #   - tor
     install:
       packages:
         - tor
@@ -131,7 +131,7 @@ modules:
         - scootersoftware
     remove:
       packages:
-        - Sunshine
+        # - Sunshine
         - toolbox
     install:
       packages:
