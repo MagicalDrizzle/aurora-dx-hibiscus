@@ -147,6 +147,7 @@ modules:
         - coreboot-utils-all
         - msr-tools
         - mmc-utils
+        - python3-jeepney
 
         - bees
         - below
@@ -176,26 +177,27 @@ modules:
       - bcompare.sh
       - customization.sh
       - bazzite.sh
+      - sunshine-virt-display.sh
 
-  - type: script
-    secrets:
-      - type: env
-        name: SB_KEY
-        mount:
-          type: file
-          destination: /tmp/SB_KEY
-      - type: env
-        name: SB_CERT
-        mount:
-          type: file
-          destination: /tmp/SB_CERT
-      - type: env
-        name: GH_TOKEN
-        mount:
-          type: env
-          name: GH_TOKEN
-    scripts:
-      - hermes.sh # Install Hermes and Hermes-KMS
+  # - type: script
+  #   secrets:
+  #     - type: env
+  #       name: SB_KEY
+  #       mount:
+  #         type: file
+  #         destination: /tmp/SB_KEY
+  #     - type: env
+  #       name: SB_CERT
+  #       mount:
+  #         type: file
+  #         destination: /tmp/SB_CERT
+  #     - type: env
+  #       name: GH_TOKEN
+  #       mount:
+  #         type: env
+  #         name: GH_TOKEN
+  #   scripts:
+  #     - hermes.sh # Install Hermes and Hermes-KMS
 
   - type: systemd
     system:
@@ -206,9 +208,9 @@ modules:
         - coolercontrold.service
         - nohang-desktop.service
         - podman.socket
-    user:
-      enabled:
-        - hermes.service
+    # user:
+    #   enabled:
+    #     - hermes.service
 
   - type: initramfs
   - type: signing # this sets up the proper policy & signing files for signed images to work fully
